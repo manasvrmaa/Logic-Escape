@@ -10,6 +10,7 @@ circuit.add_gate("Y", "XOR", ["G1", "C"])
 
 print("A B C | Y")
 print("----------")
+
 for a in range(2):
     for b in range(2):
         for c in range(2):
