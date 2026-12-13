@@ -2,7 +2,7 @@ import pygame
 
 from settings import *
 from player import Player
-
+from level import Level
 
 def draw_grid(screen):
     grid_size = 40
@@ -31,7 +31,7 @@ def main():
     font = pygame.font.SysFont("consolas", 28, bold=True)
 
     player = Player(100, 100)
-
+    level = Level()
     running = True
 
     while running:
@@ -50,18 +50,18 @@ def main():
                     running = False
 
         #Update state
-        player.update(dt)
+        player.update(dt, level.walls)
 
         #Render game
         screen.fill(BACKGROUND)
         draw_grid(screen)
+        level.draw(screen)
         player.draw(screen)
         title = font.render(
             "LOGIC ESCAPE", True, TEXT_COLOR
         )
         screen.blit(title, (20, 20))
 
-        #Completed frame
         pygame.display.flip()
     pygame.quit()
 
