@@ -3,9 +3,9 @@ A 2D puzzle game combining digital logic circuits with interactive gameplay.
 Built using Python and Pygame.
 
 ## Development Status
-Currently implementing the core game engine,
+Currently implementing changes to
 player movement and circuit-based puzzle mechanics.
+Making it browser-compatible without distortion and repetition.
 
-## Run Locally
-pip install -r requirements.txt
-python main.py
+##Run
+Site : "https://manasvrmaa.github.io/Logic-Escape"
