@@ -1,5 +1,6 @@
 import pygame
-
+import json
+from pathlib import Path
 from settings import (
     WALL_COLOR,
     ACTIVE_COLOR,
@@ -8,11 +9,18 @@ from settings import (
 from circuit import Circuit
 from components import Switch, Gate, Door
 
+LEVEL_FILE = Path(__file__).resolve().parent / "levels.json"
+with LEVEL_FILE.open("r", encoding="utf-8") as file:
+    LEVEL_DATA = json.load(file)
 
 class Level:
-    def __init__(self):
+    def __init__(self , index=0):
         self.completed = False
         self.hint_pending = False
+        self.index = index
+        self.data = LEVEL_DATA[index]
+        self.name = self.data["name"]
+        self.time_limit = self.data["time_limit"]
 
         self.walls = [
             pygame.Rect(0, 60, 1000, 20),
@@ -28,28 +36,26 @@ class Level:
             pygame.Rect(750, 80, 20, 350),
             pygame.Rect(750, 530, 20, 150)
         ]
-
         self.circuit = Circuit()
-        self.circuit.add_switch("A", 0)
-        self.circuit.add_switch("B", 0)
-        self.circuit.add_switch("C", 0)
+        self.switches = []
+        self.gates = []
+        self.connections = []
 
-        self.circuit.add_gate(
-            "G1", "AND", ["A", "B"]
-        )
-        self.circuit.add_gate(
-            "Y", "XOR", ["G1", "C"]
-        )
-        #Graphical
-        self.switches = [
-            Switch("A", 75, 180, self.circuit),
-            Switch("B", 320, 150, self.circuit),
-            Switch("C", 590, 350, self.circuit)
-        ]
-        self.gates = [
-            Gate("G1", "AND", 340, 320, self.circuit),
-            Gate("Y", "XOR", 600, 180, self.circuit)
-        ]
+        #Switches from JSON
+        for name, x, y, value in self.data["switches"]:
+            self.circuit.add_switch(name, value)
+            self.switches.append(Switch(name, x, y, self.circuit))
+
+        #Gates from JSON
+        for name, gate_type, inputs, x, y in self.data["gates"]:
+            self.circuit.add_gate(name, gate_type, inputs)
+            self.gates.append(Gate(name, gate_type, x, y, self.circuit))
+
+            for source in inputs:
+                self.connections.append((source, name))
+
+        self.connections.append(("Y", "DOOR"))
+
         #Y -> Door
         self.door = Door(
             750, 430, self.circuit, "Y"
@@ -62,14 +68,7 @@ class Level:
         self.terminal = pygame.Rect(
             80, 580, 125, 45
         )
-        #connections
-        self.connections = [
-            ("A", "G1"),
-            ("B", "G1"),
-            ("G1", "Y"),
-            ("C", "Y"),
-            ("Y", "DOOR")
-        ]
+
         self.nodes = {}
         for obj in self.switches + self.gates:
             self.nodes[obj.name] = obj
