@@ -159,7 +159,7 @@ class Level:
             self.terminal, border_radius=5
         )
         text = font.render(
-            "SECRET ?", True, (192, 132, 252)
+            "HINT ?", True, (192, 132, 252)
         )
         screen.blit(
             text,
@@ -171,7 +171,7 @@ class Level:
             player.rect
         ):
             hint = font.render(
-                "[E] Reveal solution",
+                "[E] Get Hint",
                 True, TEXT_COLOR
             )
 
