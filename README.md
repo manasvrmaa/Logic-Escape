@@ -7,5 +7,5 @@ Currently implementing changes to
 player movement and circuit-based puzzle mechanics.
 Making it browser-compatible without distortion and repetition.
 
-##Run
+## Run
 Site : "https://manasvrmaa.github.io/Logic-Escape"
