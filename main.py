@@ -114,6 +114,8 @@ async def main():
                     elif key == pygame.K_r:
                         level, player = Level(index),Player(80,110)
                         #Restarting does not reset the timer
+                
+                
                 elif state == 'COMPLETE' and key == pygame.K_RETURN:
                     index += 1
                     if index == len(LEVEL_DATA):
@@ -121,49 +123,66 @@ async def main():
                     else:
                         level, player = Level(index),Player(80,110)
                         remaining = float(level.time_limit)
-                        state = 'PLAYING'
+                        state = 'BRIEFING'
+                        pygame.event.clear(pygame.KEYDOWN)
+                        break
+
                 elif state == 'FAILED' and key == pygame.K_RETURN:
                     level, player = Level(index),Player(80,110)
                     remaining = float(level.time_limit)
-                    state = 'PLAYING'
-                elif state in ('GAME_OVER','VICTORY') and key == pygame.K_RETURN:
-                    state = 'MENU'
+                    state = 'BRIEFING'
+                    pygame.event.clear(pygame.KEYDOWN)
+                    break
+
         if not running:
             break
+
         if state == 'PLAYING' and not level.hint_pending:
             remaining = max(0,remaining-elapsed)
+
             if remaining == 0:
                 lives -= 1
                 state = 'FAILED' if lives else 'GAME_OVER'
             else:
                 player.update(dt,level.get_walls())
                 level.update(player)
+
                 if level.completed:
                     score += 100+int(remaining)*10
                     state = 'COMPLETE'
+
+        screen.fill(BACKGROUND)
+
         if state == 'MENU':
             draw_menu(screen,font,big)
+
+        elif state == 'BRIEFING':
+            draw_manual(screen,font,small,big,level)
+
         else:
-            screen.fill(BACKGROUND)
             level.draw(screen,font,small,player)
             hud(screen,font,small,level,remaining,score,lives)
-            
-            if state == 'BRIEFING':
-                draw_manual(screen,font,small,big,level)
-            elif level.hint_pending:
-                overlay(screen,font,big,'OPEN EXTERNAL HINT?','Y: Open in browser   |   N: Cancel')
-            
+
+            if level.hint_pending:
+                overlay(screen,font,big,'OPEN EXTERNAL HINT?','Y: Open in browser | N: Cancel')
+
             elif state == 'COMPLETE':
-                overlay(screen,font,big,'ROOM COMPLETE',f'Score: {score}   |   Enter: Continue')
+                overlay(screen,font,big,'ROOM COMPLETE',f'Score: {score} | Enter: Continue')
+
             elif state == 'FAILED':
-                overlay(screen,font,big,'TIME EXPIRED',f'Lives left: {lives}   |   Enter: Retry')
+                overlay(screen,font,big,'TIME EXPIRED',f'Lives left: {lives} | Enter: Retry')
+
             elif state == 'GAME_OVER':
-                overlay(screen,font,big,'SYSTEM FAILURE',f'Final score: {score}   |   Enter: Menu')
+                overlay(screen,font,big,'SYSTEM FAILURE',f'Final score: {score} | Enter: Menu')
+
             elif state == 'VICTORY':
-                overlay(screen,font,big,'SYSTEM ESCAPED',f'Final score: {score}   |   Enter: Menu')
+                overlay(screen,font,big,'SYSTEM ESCAPED',f'Final score: {score} | Enter: Menu')
+
         pygame.display.flip()
         await asyncio.sleep(0)
+
     pygame.quit()
 
 if __name__ == '__main__':
     asyncio.run(main())
+
