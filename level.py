@@ -10,10 +10,10 @@ with (Path(__file__).resolve().parent / 'levels.json').open(encoding='utf-8') as
 
 class Level:
     def __init__(self, index=0):
-        self.manual = self.data["manual"]
         self.index = index
         self.data = LEVEL_DATA[index]
         self.name = self.data['name']
+        self.manual = self.data['manual']
         self.time_limit = self.data['time_limit']
         self.targets = self.data['targets']
         self.completed = False
@@ -87,7 +87,7 @@ class Level:
         pygame.draw.rect(screen,PANEL_COLOR,self.exit_zone,border_radius=5)
         pygame.draw.rect(screen,color,self.exit_zone,2,border_radius=5)
         label(screen,font,'EXIT',self.exit_zone,color)
-        
+
         pygame.draw.rect(screen,PANEL_COLOR,self.terminal,border_radius=5)
         pygame.draw.rect(screen,INACTIVE_COLOR,self.terminal,2,border_radius=5)
         label(screen,small,'HINT ?  [E]',self.terminal,INACTIVE_COLOR)
