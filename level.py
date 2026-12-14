@@ -99,14 +99,11 @@ class Level:
 
     def draw_connections(self, screen):
         for source, destination in self.connections:
-
             start = self.nodes[source].rect.center
             end = self.nodes[destination].rect.center
             value = self.circuit.evaluate(source)
-            color = (
-                ACTIVE_COLOR if value
-                else (55, 65, 81)
-            )
+            color = ACTIVE_COLOR if value else (55, 65, 81)
+
             middle_x = (start[0] + end[0]) // 2
             points = [
                 start,
@@ -114,9 +111,11 @@ class Level:
                 (middle_x, end[1]),
                 end
             ]
-            pygame.draw.lines(
-                screen, color, False, points, 3
-            )
+
+            pygame.draw.lines(screen, color, False, points, 4)
+
+            for point in points:
+                pygame.draw.circle(screen, color, point, 3)
 
     def draw(self, screen, font, player):
         self.draw_connections(screen)

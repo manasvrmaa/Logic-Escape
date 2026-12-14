@@ -1,7 +1,7 @@
 [
     {
         "name": "The Awakening",
-        "time_limit": 90,
+        "time_limit": 45,
         "switches": [
             ["A", 75, 180, 0],
             ["B", 320, 150, 0],
@@ -14,7 +14,7 @@
     },
     {
         "name": "Signal Lost",
-        "time_limit": 80,
+        "time_limit": 40,
         "switches": [
             ["A", 75, 180, 0],
             ["B", 320, 150, 0],
@@ -27,7 +27,7 @@
     },
     {
         "name": "Binary Vault",
-        "time_limit": 75,
+        "time_limit": 35,
         "switches": [
             ["A", 75, 180, 0],
             ["B", 320, 150, 0]
@@ -40,7 +40,7 @@
     },
     {
         "name": "The Multiplexer",
-        "time_limit": 65,
+        "time_limit": 30,
         "switches": [
             ["A", 75, 180, 0],
             ["B", 320, 150, 0],
@@ -55,7 +55,7 @@
     },
     {
         "name": "System Override",
-        "time_limit": 60,
+        "time_limit": 25,
         "switches": [
             ["A", 75, 180, 0],
             ["B", 320, 150, 0],
