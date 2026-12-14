@@ -10,6 +10,7 @@ with (Path(__file__).resolve().parent / 'levels.json').open(encoding='utf-8') as
 
 class Level:
     def __init__(self, index=0):
+        self.manual = self.data["manual"]
         self.index = index
         self.data = LEVEL_DATA[index]
         self.name = self.data['name']
@@ -17,23 +18,28 @@ class Level:
         self.targets = self.data['targets']
         self.completed = False
         self.hint_pending = False
+
         self.walls = [pygame.Rect(0,70,WIDTH,20), pygame.Rect(0,680,WIDTH,20),
                       pygame.Rect(0,90,20,590), pygame.Rect(980,90,20,590),
                       pygame.Rect(780,90,20,320), pygame.Rect(780,510,20,170)]
+        
         for wall in self.data['walls']:
             self.walls.append(pygame.Rect(*wall))
         self.circuit = Circuit()
         self.switches = []
+        
         for name,x,y,value in self.data['switches']:
             self.circuit.add_switch(name,value)
             self.switches.append(Switch(name,x,y,self.circuit))
         self.gates = []
         self.connections = []
+        
         for name, gate_type, inputs, x, y in self.data['gates']:
             self.circuit.add_gate(name, gate_type, inputs)
             self.gates.append(Gate(name, gate_type, x, y, self.circuit))
             for source in inputs:
                 self.connections.append((source, name))
+
         self.nodes = {obj.name: obj for obj in self.switches + self.gates}
         self.door = Door(780,410,self.circuit,'Y',self.targets)
         self.exit_zone = pygame.Rect(865,425,65,70)
@@ -58,22 +64,30 @@ class Level:
 
     def draw(self, screen, font, small, player):
         pygame.draw.rect(screen,FLOOR,(0,HUD_HEIGHT,PLAY_WIDTH,HEIGHT-HUD_HEIGHT))
+        
         for x in range(0,PLAY_WIDTH,40):
             pygame.draw.line(screen,GRID_COLOR,(x,HUD_HEIGHT),(x,HEIGHT))
+        
         for y in range(HUD_HEIGHT,HEIGHT,40):
             pygame.draw.line(screen,GRID_COLOR,(0,y),(PLAY_WIDTH,y))
         self.draw_connections(screen)
+        
         for wall in self.walls:
             pygame.draw.rect(screen,WALL_COLOR,wall,border_radius=3)
+        
         for switch in self.switches:
             switch.draw(screen,font,player)
+        
         for gate in self.gates:
             gate.draw(screen, font)
         self.door.draw(screen,small)
+
         color = ACTIVE_COLOR if self.door.is_open() else MUTED
+
         pygame.draw.rect(screen,PANEL_COLOR,self.exit_zone,border_radius=5)
         pygame.draw.rect(screen,color,self.exit_zone,2,border_radius=5)
         label(screen,font,'EXIT',self.exit_zone,color)
+        
         pygame.draw.rect(screen,PANEL_COLOR,self.terminal,border_radius=5)
         pygame.draw.rect(screen,INACTIVE_COLOR,self.terminal,2,border_radius=5)
         label(screen,small,'HINT ?  [E]',self.terminal,INACTIVE_COLOR)
