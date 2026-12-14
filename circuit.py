@@ -79,3 +79,29 @@ class Circuit:
             gate["type"],
             values
         )
+
+    def replace_gate(self, name, gate_type):
+        self.gates[name]["type"] = gate_type
+
+    def reconnect(self, name, port, source):
+        self.gates[name]["inputs"][port] = source
+
+    def check_tests(self, tests):
+        saved = self.switches.copy()
+        passed = 0
+
+        try:
+            for inputs, outputs in tests:
+                self.switches.update(inputs)
+                correct = True
+
+                for name, expected in outputs.items():
+                    if self.evaluate(name) != expected:
+                        correct = False
+
+                if correct:
+                    passed += 1
+        finally:
+            self.switches = saved
+
+        return passed
