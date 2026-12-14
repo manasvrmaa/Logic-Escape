@@ -15,6 +15,7 @@
             "G1": 1,
             "Y": 1
         },
+        "manual": "Activate both G1 and Y to unlock the exit.",
         "walls": [
             [220, 90, 20, 270],
             [220, 460, 20, 220],
@@ -36,6 +37,7 @@
         "targets": {
             "Y": 1
         },
+        "manual": "Manipulate the inputs until the final output Y becomes 1.",
         "walls": [
             [210, 280, 20, 400],
             [410, 90, 20, 260],
@@ -59,6 +61,7 @@
             "CARRY": 1,
             "Y": 1
         },
+        "manual": "Activate CARRY and Y while keeping SUM inactive.",
         "walls": [
             [20, 360, 250, 20],
             [360, 360, 240, 20],
@@ -85,6 +88,7 @@
             "G2": 1,
             "A": 0
         },
+        "manual": "Activate G2 and Y while keeping switch A turned off.",
         "walls": [
             [200, 90, 20, 200],
             [200, 390, 20, 290],
@@ -110,6 +114,7 @@
             "G2": 1,
             "D": 0
         },
+        "manual": "Activate G2 and Y while keeping switch D turned off.",
         "walls": [
             [200, 90, 20, 320],
             [200, 530, 20, 150],
