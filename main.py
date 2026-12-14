@@ -106,9 +106,12 @@ def draw_menu(screen, font, big_font):
 
 async def main():
     pygame.init()
-    screen = pygame.display.set_mode(
-        (WIDTH, HEIGHT)
-    )
+    
+    try:
+        screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.SCALED)
+    except pygame.error:
+        screen = pygame.display.set_mode((WIDTH, HEIGHT))
+
     pygame.display.set_caption(TITLE)
     clock = pygame.time.Clock()
     font = pygame.font.SysFont(
