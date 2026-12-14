@@ -75,16 +75,24 @@ async def main():
     index, score, lives = 0,0,3
     level, player = Level(index),Player(80,110)
     remaining = float(level.time_limit)
+
     state = 'MENU'
     running = True
+    enter_ready = False
+
     while running:
         elapsed = clock.tick(FPS)/1000
         dt = min(elapsed,0.05)
         for event in pygame.event.get():
+
             if event.type == pygame.QUIT:
                 running = False
+            elif event.type == pygame.KEYUP:
+                if event.key == pygame.K_RETURN:
+                    enter_ready = True
             elif event.type == pygame.KEYDOWN:
                 key = event.key
+
                 if level.hint_pending:
                     if key == pygame.K_y:
                         try:
@@ -103,10 +111,13 @@ async def main():
                     index, score, lives = 0,0,3
                     level, player = Level(index),Player(80,110)
                     remaining = float(level.time_limit)
+
                     state = 'BRIEFING'
+                    enter_ready = False
 
                 elif state == 'BRIEFING' and key == pygame.K_RETURN:
-                    state = 'PLAYING'
+                    if enter_ready:
+                        state = 'PLAYING'
 
                 elif state == 'PLAYING':
                     if key == pygame.K_e:
@@ -123,16 +134,25 @@ async def main():
                     else:
                         level, player = Level(index),Player(80,110)
                         remaining = float(level.time_limit)
+
                         state = 'BRIEFING'
+                        enter_ready = False
+
                         pygame.event.clear(pygame.KEYDOWN)
                         break
 
                 elif state == 'FAILED' and key == pygame.K_RETURN:
                     level, player = Level(index),Player(80,110)
                     remaining = float(level.time_limit)
+
                     state = 'BRIEFING'
+                    enter_ready = False
+
                     pygame.event.clear(pygame.KEYDOWN)
                     break
+
+                elif state in ('GAME_OVER','VICTORY') and key == pygame.K_RETURN:
+                    state = 'MENU'
 
         if not running:
             break
