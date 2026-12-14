@@ -40,6 +40,30 @@ def hud(screen,font,small,level,remaining,score,lives):
     timer = font.render(f'{max(0, int(remaining+0.999)):02d}s',True,ERROR_COLOR if remaining<10 else TEXT_COLOR)
     screen.blit(timer,(WIDTH-22-timer.get_width(),22))
 
+
+def draw_manual(screen,font,small,big,level):
+    shade = pygame.Surface((WIDTH,HEIGHT),pygame.SRCALPHA)
+    shade.fill((20,35,33,185))
+    screen.blit(shade,(0,0))
+
+    box = pygame.Rect(110,170,780,360)
+    pygame.draw.rect(screen,PANEL_COLOR,box,border_radius=10)
+    pygame.draw.rect(screen,WALL_COLOR,box,3,border_radius=10)
+
+    centered(screen,small,f'ROOM {level.index+1:02d} / BRIEFING',205,MUTED)
+    centered(screen,big,level.name.upper(),255)
+
+    centered(screen,font,level.manual,315)
+
+    targets = '   |   '.join(f'{n} = {v}' for n,v in level.targets.items())
+    centered(screen,font,targets,355,ACTIVE_COLOR)
+
+    centered(screen,small,f'Time available: {level.time_limit} seconds',400,MUTED)
+
+    pygame.draw.rect(screen,WALL_COLOR,(350,445,300,50),border_radius=6)
+    centered(screen,font,'ENTER / BEGIN',470,PANEL_COLOR)
+
+
 async def main():
     pygame.init()
     screen = pygame.display.set_mode((WIDTH,HEIGHT))
@@ -79,7 +103,11 @@ async def main():
                     index, score, lives = 0,0,3
                     level, player = Level(index),Player(80,110)
                     remaining = float(level.time_limit)
+                    state = 'BRIEFING'
+
+                elif state == 'BRIEFING' and key == pygame.K_RETURN:
                     state = 'PLAYING'
+
                 elif state == 'PLAYING':
                     if key == pygame.K_e:
                         level.interact(player)
@@ -119,8 +147,12 @@ async def main():
             screen.fill(BACKGROUND)
             level.draw(screen,font,small,player)
             hud(screen,font,small,level,remaining,score,lives)
-            if level.hint_pending:
+            
+            if state == 'BRIEFING':
+                draw_manual(screen,font,small,big,level)
+            elif level.hint_pending:
                 overlay(screen,font,big,'OPEN EXTERNAL HINT?','Y: Open in browser   |   N: Cancel')
+            
             elif state == 'COMPLETE':
                 overlay(screen,font,big,'ROOM COMPLETE',f'Score: {score}   |   Enter: Continue')
             elif state == 'FAILED':
